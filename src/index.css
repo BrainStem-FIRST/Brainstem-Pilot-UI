@@ -57,12 +57,14 @@
     --brand-1: 207 88% 56%;
     --brand-2: 190 78% 52%;
     --brand-3: 226 72% 63%;
+    --brand-4: 198 74% 50%;
 
     /* The same three hues as flat card fills. Dark enough to carry white text at AA, light
        enough to read as a colour rather than a tinted grey. */
     --brand-1-fill: 208 46% 19%;
     --brand-2-fill: 191 44% 17%;
     --brand-3-fill: 227 40% 23%;
+    --brand-4-fill: 198 42% 18%;
 
     --field-bg: 222 18% 10%;
     --waypoint: 207 88% 58%;

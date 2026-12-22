@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Route, Layers, Cpu, Settings2, ArrowRight, FolderCheck, ChevronDown, BookOpen } from 'lucide-react';
+import { Route, Layers, Cpu, Settings2, ArrowRight, FolderCheck, ChevronDown, BookOpen, Orbit } from 'lucide-react';
 import { DOCS_SITE_URL } from '../lib/docsSite';
 import { getProjectDir, hasProjectDir } from '../lib/projectFolder';
 import { pickAndBindProject } from '../lib/openProject';
@@ -34,6 +34,14 @@ const destinations = [
     href: '/subsystem-config',
     fill: '--brand-3-fill',
     accent: '--brand-3',
+  },
+  {
+    icon: Orbit,
+    title: 'Simulators',
+    blurb: 'Turret gains and shooting TOF.',
+    href: '/simulators',
+    fill: '--brand-4-fill',
+    accent: '--brand-4',
   },
 ];
 
@@ -134,7 +142,7 @@ export default function Home() {
         </Link>
       </header>
 
-      <main className="flex-1 flex flex-col w-full max-w-6xl mx-auto px-8 py-10 min-h-0">
+      <main className="flex-1 flex flex-col w-full max-w-7xl mx-auto px-8 py-10 min-h-0">
         <div className="shrink-0 flex flex-col items-center text-center">
           <AppLogo className="w-14 h-14" />
           <h1 className="mt-4 text-[30px] leading-none font-semibold text-foreground">
@@ -147,7 +155,7 @@ export default function Home() {
 
         {/* The row takes whatever height is left, so the cards stand tall instead of leaving
             a band of empty background beneath them. */}
-        <div className="mt-9 flex-1 min-h-0 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="mt-9 flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
           {destinations.map(d => (
             <DestinationCard key={d.title} {...d} />
           ))}

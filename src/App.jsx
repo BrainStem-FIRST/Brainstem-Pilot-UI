@@ -12,6 +12,7 @@ import StringBuilderList from './pages/StringBuilderList';
 import AutoWorkspace from './pages/AutoWorkspace';
 import SubsystemConfigPage from './pages/SubsystemConfigPage';
 import LibraryIndex from './pages/LibraryIndex';
+import Simulators from './pages/Simulators';
 import { FieldConfigProvider } from './context/FieldConfigContext';
 import { LeagueProvider } from './context/LeagueContext';
 import { hasProjectDir } from './lib/projectFolder';
@@ -47,6 +48,7 @@ function AppRoutes() {
           <Route path="/auto-workspace/:id" element={<RequireProject><AutoWorkspace /></RequireProject>} />
           <Route path="/subsystem-config" element={<RequireProject><SubsystemConfigPage /></RequireProject>} />
           <Route path="/library" element={<RequireProject><LibraryIndex /></RequireProject>} />
+          <Route path="/simulators" element={<Simulators />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
         </ErrorBoundary>
