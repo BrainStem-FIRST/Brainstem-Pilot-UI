@@ -38,7 +38,7 @@ const destinations = [
   {
     icon: Orbit,
     title: 'Simulators',
-    blurb: 'Turret gains and shooting TOF.',
+    blurb: 'Turret gains, shooting TOF, and ball collection.',
     href: '/simulators',
     fill: '--brand-4-fill',
     accent: '--brand-4',

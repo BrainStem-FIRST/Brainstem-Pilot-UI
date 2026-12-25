@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Crosshair, Orbit } from 'lucide-react';
+import { ChevronLeft, Crosshair, Orbit, Scan } from 'lucide-react';
 import TurretSimPanel from '../components/sim/TurretSimPanel';
 import ShootingSimPanel from '../components/sim/ShootingSimPanel';
+import CollectorSimPanel from '../components/sim/CollectorSimPanel';
 import { TooltipProvider } from '../components/ui/tooltip';
 
 export default function Simulators() {
@@ -43,10 +44,20 @@ export default function Simulators() {
             <Crosshair className="w-3.5 h-3.5" />
             Shooting
           </button>
+          <button
+            type="button"
+            onClick={() => setTab('collector')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium ${
+              tab === 'collector' ? 'bg-card text-foreground shadow' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <Scan className="w-3.5 h-3.5" />
+            Ball Collection
+          </button>
         </div>
       </header>
       <main className="flex-1 min-h-0 p-4 flex flex-col">
-        {tab === 'turret' ? <TurretSimPanel /> : <ShootingSimPanel />}
+        {tab === 'turret' ? <TurretSimPanel /> : tab === 'shooting' ? <ShootingSimPanel /> : <CollectorSimPanel />}
       </main>
     </div>
     </TooltipProvider>
