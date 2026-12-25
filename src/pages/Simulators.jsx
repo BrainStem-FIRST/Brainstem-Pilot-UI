@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Crosshair, Orbit, Scan } from 'lucide-react';
+import { ChevronLeft, Crosshair, Gauge, Orbit, Scan } from 'lucide-react';
 import TurretSimPanel from '../components/sim/TurretSimPanel';
 import ShootingSimPanel from '../components/sim/ShootingSimPanel';
 import CollectorSimPanel from '../components/sim/CollectorSimPanel';
+import FollowerTunePanel from '../components/sim/FollowerTunePanel';
 import { TooltipProvider } from '../components/ui/tooltip';
 
 export default function Simulators() {
@@ -54,10 +55,23 @@ export default function Simulators() {
             <Scan className="w-3.5 h-3.5" />
             Ball Collection
           </button>
+          <button
+            type="button"
+            onClick={() => setTab('follower')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium ${
+              tab === 'follower' ? 'bg-card text-foreground shadow' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <Gauge className="w-3.5 h-3.5" />
+            Follower Tune
+          </button>
         </div>
       </header>
       <main className="flex-1 min-h-0 p-4 flex flex-col">
-        {tab === 'turret' ? <TurretSimPanel /> : tab === 'shooting' ? <ShootingSimPanel /> : <CollectorSimPanel />}
+        {tab === 'turret' ? <TurretSimPanel />
+          : tab === 'shooting' ? <ShootingSimPanel />
+          : tab === 'collector' ? <CollectorSimPanel />
+          : <FollowerTunePanel />}
       </main>
     </div>
     </TooltipProvider>
